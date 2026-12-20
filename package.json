@@ -1,0 +1,46 @@
+{
+  "name": "ai-excel-data-cleaner",
+  "version": "2.0.0",
+  "description": "AI Excel Data Cleaner & Deduplicator (desktop)",
+  "main": "main.js",
+  "author": "Umar Farooq",
+  "scripts": {
+    "build:web": "esbuild src/App.jsx --bundle --minify --outfile=renderer/dist/bundle.js --define:process.env.NODE_ENV=\\\"production\\\" && esbuild src/worker.js --bundle --minify --platform=node --format=cjs --external:exceljs --external:csv-parse --external:xlsx --outfile=renderer/dist/worker.js && tailwindcss -i src/input.css -o renderer/dist/styles.css --minify",
+    "start": "npm run build:web && electron .",
+    "dist:win": "npm run build:web && electron-builder --win",
+    "dist:mac": "npm run build:web && electron-builder --mac",
+    "license:init": "node tools/init-keys.js",
+    "license:keygen": "node tools/keygen.js"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5",
+    "exceljs": "^4.4.0",
+    "csv-parse": "^5.5.6"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.21.5",
+    "tailwindcss": "^3.4.19",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.umarfarooq.datacleaner",
+    "productName": "AI Excel Data Cleaner",
+    "files": [
+      "main.js",
+      "preload.js",
+      "license.js",
+      "public-key.json",
+      "renderer/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "asar": false
+  }
+}
