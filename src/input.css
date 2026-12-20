@@ -1,0 +1,7 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{color-scheme:dark}
+body{background:#0B1120;color:#E2E8F0;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;margin:0}
+.tn{font-variant-numeric:tabular-nums}
+@keyframes etp{0%,100%{box-shadow:0 0 18px rgba(14,165,233,.35);transform:scale(1)}50%{box-shadow:0 0 48px rgba(14,165,233,.95);transform:scale(1.04)}}
+.pulse{animation:etp .7s ease-in-out infinite}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:#334155;border-radius:8px}
